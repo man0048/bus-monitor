@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巴士班次監察</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>巴士班次監察</h1>
+  <p id="subtitle">運輸署開放 ETA 數據 · 背景每 5 分鐘記錄（GitHub Actions）</p>
+</header>
+<main>
+  <section id="tab-live">
+    <div class="toolbar"><button id="refresh-live" type="button">立即更新</button><span id="live-status"></span></div>
+    <div id="live-board"></div>
+  </section>
+  <section id="tab-records" hidden>
+    <div id="route-chips" class="chips"></div>
+    <div class="toolbar">
+      <div class="segmented" id="mode-switch">
+        <button data-mode="day" class="active" type="button">逐日</button>
+        <button data-mode="month" type="button">逐月</button>
+        <button data-mode="year" type="button">全年</button>
+      </div>
+      <input type="date" id="record-date">
+      <button id="reload-records" type="button">更新紀錄</button>
+    </div>
+    <div id="summary-cards" class="cards"></div>
+    <div id="records-body"></div>
+    <footer class="notes">
+      <p>綠色＝疑似加班（間隔比時間表下限少至少 2 分鐘）；紅色＝疑似收車後一班（間隔超過時間表上限 +2 分鐘）；黃色「消失」＝曾被記錄、未到開出時間就喺系統消失、之後冇再出現，疑似臨時調整，唔計入加班／超標。</p>
+      <p>框上細字係實際間隔（時間表間隔），例如 25(20)、10(15-20)。顏色唔儲存，每次開頁按已儲存開車時間重新判定；超標數＝紅框數、加班數＝綠框數。</p>
+      <p>除 211 外，每個方向背景同時追蹤第 2、3、4 站作內部核對（唔顯示）：消失班次如果喺下游站出現過會回復正常；紅框間隔中間如果下游顯示有車開過而總站漏錄，唔當收車。</p>
+      <p>紀錄由 GitHub Actions 每 5 分鐘抓取（GitHub 最密 5 分鐘，定時任務可能遲幾分鐘），密車路線可能漏錄個別班次，開車時間係「記錄到嘅班次」，唔係完整班次表。判定係按記錄推算，唔係巴士公司確認。</p>
+    </footer>
+  </section>
+  <section id="tab-timetable" hidden>
+    <div id="timetable-body"></div>
+  </section>
+</main>
+<nav id="tabbar">
+  <button data-tab="live" class="active" type="button">即時班次</button>
+  <button data-tab="records" type="button">查看紀錄</button>
+  <button data-tab="timetable" type="button">時間表核對</button>
+</nav>
+<script src="assets/app.js"></script>
+</body>
+</html>

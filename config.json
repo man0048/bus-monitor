@@ -1,0 +1,1765 @@
+{
+ "version": 1,
+ "timezone": "Asia/Hong_Kong",
+ "notes": "時間表時段按路線/方向/日子 exact 列出，唔合併。270A/278X/W2 上載前請再對照九巴網站核實；改路線只需改呢個檔。",
+ "classification": {
+  "extraBelowMinBy": 2,
+  "withdrawnOverMaxBy": 2,
+  "vanishedMinMinutesBeforeDeparture": 8
+ },
+ "points": [
+  {
+   "id": "6-O",
+   "route": "6",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "尖沙咀碼頭",
+   "destination": "荔枝角",
+   "direction": "尖沙咀碼頭➡️荔枝角",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "06:15",
+      "end": "11:05",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "11:05",
+      "end": "21:58",
+      "min": 8,
+      "max": 12
+     },
+     {
+      "start": "21:58",
+      "end": "23:10",
+      "min": 14,
+      "max": 15
+     },
+     {
+      "start": "23:10",
+      "end": "24:35",
+      "min": 20,
+      "max": 25
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:15",
+      "end": "09:20",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "09:20",
+      "end": "13:00",
+      "min": 10,
+      "max": 15
+     },
+     {
+      "start": "13:00",
+      "end": "22:59",
+      "min": 8,
+      "max": 12
+     },
+     {
+      "start": "22:59",
+      "end": "24:35",
+      "min": 16,
+      "max": 20
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:15",
+      "end": "10:50",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "10:50",
+      "end": "21:59",
+      "min": 9,
+      "max": 12
+     },
+     {
+      "start": "21:59",
+      "end": "24:35",
+      "min": 15,
+      "max": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "6-I",
+   "route": "6",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "荔枝角",
+   "destination": "尖沙咀碼頭",
+   "direction": "荔枝角➡️尖沙咀碼頭",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:30",
+      "end": "20:50",
+      "min": 10,
+      "max": 15
+     },
+     {
+      "start": "20:50",
+      "end": "23:50",
+      "min": 20,
+      "max": 25
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:30",
+      "end": "08:50",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "08:50",
+      "end": "19:50",
+      "min": 10,
+      "max": 15
+     },
+     {
+      "start": "19:50",
+      "end": "23:50",
+      "min": 20,
+      "max": 25
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:30",
+      "end": "09:00",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "09:00",
+      "end": "20:10",
+      "min": 10,
+      "max": 15
+     },
+     {
+      "start": "20:10",
+      "end": "23:50",
+      "min": 20,
+      "max": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "8-O",
+   "route": "8",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "尖沙咀碼頭",
+   "destination": "九龍站",
+   "direction": "尖沙咀碼頭➡️九龍站",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "06:10",
+      "end": "07:20",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "07:20",
+      "end": "16:20",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "16:20",
+      "end": "20:30",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "20:30",
+      "end": "24:30",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:10",
+      "end": "24:30",
+      "min": 25,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:10",
+      "end": "24:30",
+      "min": 25,
+      "max": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "8-I",
+   "route": "8",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "九龍站",
+   "destination": "尖沙咀碼頭",
+   "direction": "九龍站➡️尖沙咀碼頭",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:30",
+      "end": "08:35",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "08:35",
+      "end": "15:05",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "15:05",
+      "end": "20:30",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "20:30",
+      "end": "24:30",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:30",
+      "end": "12:30",
+      "min": 25,
+      "max": 30
+     },
+     {
+      "start": "12:30",
+      "end": "16:30",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "16:30",
+      "end": "24:30",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:30",
+      "end": "16:15",
+      "min": 25,
+      "max": 30
+     },
+     {
+      "start": "16:15",
+      "end": "17:45",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "17:45",
+      "end": "24:30",
+      "min": 25,
+      "max": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "36A-O",
+   "route": "36A",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "梨木樹",
+   "destination": "長沙灣（海達邨）",
+   "direction": "梨木樹➡️長沙灣（海達邨）",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:20",
+      "end": "07:25",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "07:25",
+      "end": "08:55",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "08:55",
+      "end": "15:55",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "15:55",
+      "end": "20:00",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "20:00",
+      "end": "23:30",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:20",
+      "end": "23:30",
+      "min": 25,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:20",
+      "end": "23:30",
+      "min": 25,
+      "max": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "36B-O",
+   "route": "36B",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "梨木樹",
+   "destination": "高鐵（西九龍站）",
+   "direction": "梨木樹➡️高鐵（西九龍站）",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:30",
+      "end": "18:55",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "18:55",
+      "end": "22:40",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "22:40",
+      "end": "23:40",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:30",
+      "end": "07:10",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "07:10",
+      "end": "19:55",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "19:55",
+      "end": "23:40",
+      "min": 25,
+      "max": 25
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:30",
+      "end": "07:10",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "07:10",
+      "end": "18:50",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "18:50",
+      "end": "23:00",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "23:00",
+      "end": "23:40",
+      "min": 20,
+      "max": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "36B-I",
+   "route": "36B",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "高鐵（西九龍站）",
+   "destination": "梨木樹",
+   "direction": "高鐵（西九龍站）➡️梨木樹",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "06:25",
+      "end": "08:20",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "08:20",
+      "end": "12:55",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "12:55",
+      "end": "20:55",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "20:55",
+      "end": "24:40",
+      "min": 25,
+      "max": 25
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:25",
+      "end": "16:10",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "16:10",
+      "end": "18:10",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "18:10",
+      "end": "24:40",
+      "min": 20,
+      "max": 25
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:25",
+      "end": "12:15",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "12:15",
+      "end": "20:55",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "20:55",
+      "end": "24:40",
+      "min": 25,
+      "max": 25
+     }
+    ]
+   }
+  },
+  {
+   "id": "42M-O",
+   "route": "42M",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "青衣（長宏邨）",
+   "destination": "荃灣（愉景新城）",
+   "direction": "青衣（長宏邨）➡️荃灣（愉景新城）",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:20",
+      "end": "06:50",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "06:50",
+      "end": "10:32",
+      "min": 7,
+      "max": 9
+     },
+     {
+      "start": "10:32",
+      "end": "18:20",
+      "min": 10,
+      "max": 12
+     },
+     {
+      "start": "18:20",
+      "end": "24:05",
+      "min": 15,
+      "max": 20
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:20",
+      "end": "07:08",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "07:08",
+      "end": "16:50",
+      "min": 9,
+      "max": 10
+     },
+     {
+      "start": "16:50",
+      "end": "19:05",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "19:05",
+      "end": "24:05",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:20",
+      "end": "07:40",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "07:40",
+      "end": "08:40",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "08:40",
+      "end": "17:44",
+      "min": 8,
+      "max": 10
+     },
+     {
+      "start": "17:44",
+      "end": "19:05",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "19:05",
+      "end": "24:05",
+      "min": 20,
+      "max": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "42M-I",
+   "route": "42M",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "荃灣（愉景新城）",
+   "destination": "青衣（長宏邨）",
+   "direction": "荃灣（愉景新城）➡️青衣（長宏邨）",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:45",
+      "end": "09:45",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "09:45",
+      "end": "11:57",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "11:57",
+      "end": "19:29",
+      "min": 8,
+      "max": 10
+     },
+     {
+      "start": "19:29",
+      "end": "22:50",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "22:50",
+      "end": "24:30",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:45",
+      "end": "08:45",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "08:45",
+      "end": "10:15",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "10:15",
+      "end": "21:00",
+      "min": 8,
+      "max": 10
+     },
+     {
+      "start": "21:00",
+      "end": "23:30",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "23:30",
+      "end": "24:30",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:45",
+      "end": "08:45",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "08:45",
+      "end": "10:36",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "10:36",
+      "end": "19:22",
+      "min": 8,
+      "max": 10
+     },
+     {
+      "start": "19:22",
+      "end": "23:10",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "23:10",
+      "end": "24:30",
+      "min": 20,
+      "max": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "203E-O",
+   "route": "203E",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "彩虹",
+   "destination": "九龍站",
+   "direction": "彩虹➡️九龍站",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:45",
+      "end": "13:50",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "13:50",
+      "end": "23:30",
+      "min": 25,
+      "max": 30
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:45",
+      "end": "08:15",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "08:15",
+      "end": "18:30",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "18:30",
+      "end": "23:30",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:45",
+      "end": "10:45",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "10:45",
+      "end": "16:00",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "16:00",
+      "end": "23:30",
+      "min": 30,
+      "max": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "203E-I",
+   "route": "203E",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "九龍站",
+   "destination": "彩虹",
+   "direction": "九龍站➡️彩虹",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "06:45",
+      "end": "16:00",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "16:00",
+      "end": "17:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "17:00",
+      "end": "24:30",
+      "min": 20,
+      "max": 25
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:45",
+      "end": "09:45",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "09:45",
+      "end": "15:05",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "15:05",
+      "end": "18:50",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "18:50",
+      "end": "24:30",
+      "min": 20,
+      "max": 25
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:45",
+      "end": "14:05",
+      "min": 25,
+      "max": 30
+     },
+     {
+      "start": "14:05",
+      "end": "24:30",
+      "min": 20,
+      "max": 25
+     }
+    ]
+   }
+  },
+  {
+   "id": "211-O",
+   "route": "211",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "翠竹花園",
+   "destination": "黃大仙站",
+   "direction": "翠竹花園➡️黃大仙站",
+   "downstream": false,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:30",
+      "end": "06:00",
+      "min": 6,
+      "max": 8
+     },
+     {
+      "start": "06:00",
+      "end": "08:59",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "start": "08:59",
+      "end": "13:31",
+      "min": 4,
+      "max": 7
+     },
+     {
+      "start": "13:31",
+      "end": "17:12",
+      "min": 3,
+      "max": 4
+     },
+     {
+      "start": "17:12",
+      "end": "18:59",
+      "min": 2,
+      "max": 3
+     },
+     {
+      "start": "18:59",
+      "end": "23:24",
+      "min": 3,
+      "max": 6
+     },
+     {
+      "start": "23:24",
+      "end": "25:10",
+      "min": 8,
+      "max": 12
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:30",
+      "end": "06:20",
+      "min": 5,
+      "max": 8
+     },
+     {
+      "start": "06:20",
+      "end": "08:59",
+      "min": 2,
+      "max": 4
+     },
+     {
+      "start": "08:59",
+      "end": "17:12",
+      "min": 3,
+      "max": 7
+     },
+     {
+      "start": "17:12",
+      "end": "18:59",
+      "min": 2,
+      "max": 3
+     },
+     {
+      "start": "18:59",
+      "end": "23:48",
+      "min": 3,
+      "max": 6
+     },
+     {
+      "start": "23:48",
+      "end": "25:10",
+      "min": 10,
+      "max": 12
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:30",
+      "end": "06:10",
+      "min": 10,
+      "max": 10
+     },
+     {
+      "start": "06:10",
+      "end": "23:48",
+      "min": 3,
+      "max": 6
+     },
+     {
+      "start": "23:48",
+      "end": "25:10",
+      "min": 10,
+      "max": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "214-I",
+   "route": "214",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "甘泉街巴士總站",
+   "destination": "油塘巴士總站",
+   "direction": "甘泉街巴士總站➡️油塘巴士總站",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:40",
+      "end": "06:40",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "06:40",
+      "end": "07:00",
+      "min": 10,
+      "max": 10
+     },
+     {
+      "start": "07:00",
+      "end": "15:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "15:00",
+      "end": "19:00",
+      "min": 7,
+      "max": 12
+     },
+     {
+      "start": "19:00",
+      "end": "24:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "24:00",
+      "end": "24:30",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:40",
+      "end": "13:00",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "13:00",
+      "end": "19:00",
+      "min": 10,
+      "max": 12
+     },
+     {
+      "start": "19:00",
+      "end": "24:00",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "24:00",
+      "end": "24:30",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:40",
+      "end": "12:00",
+      "min": 20,
+      "max": 25
+     },
+     {
+      "start": "12:00",
+      "end": "22:00",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "22:00",
+      "end": "23:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "23:00",
+      "end": "24:30",
+      "min": 30,
+      "max": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "214-O",
+   "route": "214",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "油塘巴士總站",
+   "destination": "甘泉街巴士總站",
+   "direction": "油塘巴士總站➡️甘泉街巴士總站",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:20",
+      "end": "06:50",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "06:50",
+      "end": "08:35",
+      "min": 10,
+      "max": 13
+     },
+     {
+      "start": "08:35",
+      "end": "23:30",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "23:30",
+      "end": "24:00",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:20",
+      "end": "07:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "07:00",
+      "end": "18:00",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "18:00",
+      "end": "23:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "23:00",
+      "end": "24:00",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:20",
+      "end": "23:00",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "23:00",
+      "end": "24:00",
+      "min": 30,
+      "max": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "270A-O",
+   "route": "270A",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "上水",
+   "destination": "尖沙咀東（麼地道）",
+   "direction": "上水➡️尖沙咀東（麼地道）",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:30",
+      "end": "05:50",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "05:50",
+      "end": "06:20",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "06:20",
+      "end": "07:10",
+      "min": 12,
+      "max": 13
+     },
+     {
+      "start": "07:10",
+      "end": "09:10",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "09:10",
+      "end": "17:10",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "17:10",
+      "end": "18:00",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "18:00",
+      "end": "23:00",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:30",
+      "end": "07:10",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "07:10",
+      "end": "09:10",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "09:10",
+      "end": "10:25",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "10:25",
+      "end": "17:25",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "17:25",
+      "end": "18:55",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "18:55",
+      "end": "21:00",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "21:00",
+      "end": "23:00",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:30",
+      "end": "09:40",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "09:40",
+      "end": "11:40",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "11:40",
+      "end": "16:55",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "16:55",
+      "end": "18:55",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "18:55",
+      "end": "21:00",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "21:00",
+      "end": "23:00",
+      "min": 30,
+      "max": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "270A-I",
+   "route": "270A",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "尖沙咀東（麼地道）",
+   "destination": "上水",
+   "direction": "尖沙咀東（麼地道）➡️上水",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "06:15",
+      "end": "10:45",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "10:45",
+      "end": "12:00",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "12:00",
+      "end": "15:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "15:00",
+      "end": "16:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "16:00",
+      "end": "18:00",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "18:00",
+      "end": "19:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "19:00",
+      "end": "20:00",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "20:00",
+      "end": "22:20",
+      "min": 10,
+      "max": 10
+     },
+     {
+      "start": "22:20",
+      "end": "23:20",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "23:20",
+      "end": "24:20",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:15",
+      "end": "11:15",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "11:15",
+      "end": "12:30",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "12:30",
+      "end": "14:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "14:00",
+      "end": "18:00",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "18:00",
+      "end": "23:00",
+      "min": 10,
+      "max": 10
+     },
+     {
+      "start": "23:00",
+      "end": "24:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "24:00",
+      "end": "24:20",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:15",
+      "end": "07:05",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "07:05",
+      "end": "11:05",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "11:05",
+      "end": "14:00",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "14:00",
+      "end": "17:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "17:00",
+      "end": "22:24",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "22:24",
+      "end": "23:20",
+      "min": 14,
+      "max": 14
+     },
+     {
+      "start": "23:20",
+      "end": "24:20",
+      "min": 20,
+      "max": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "278X-O",
+   "route": "278X",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "上水",
+   "destination": "荃灣（如心廣場）",
+   "direction": "上水➡️荃灣（如心廣場）",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:15",
+      "end": "06:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "06:00",
+      "end": "07:00",
+      "min": 7,
+      "max": 8
+     },
+     {
+      "start": "07:00",
+      "end": "08:58",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "08:58",
+      "end": "10:58",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "10:58",
+      "end": "12:10",
+      "min": 18,
+      "max": 18
+     },
+     {
+      "start": "12:10",
+      "end": "14:50",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "14:50",
+      "end": "18:50",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "18:50",
+      "end": "23:50",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "saturday": [
+     {
+      "start": "05:15",
+      "end": "06:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "06:00",
+      "end": "08:00",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "08:00",
+      "end": "09:30",
+      "min": 10,
+      "max": 10
+     },
+     {
+      "start": "09:30",
+      "end": "18:30",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "18:30",
+      "end": "20:30",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "20:30",
+      "end": "23:50",
+      "min": 25,
+      "max": 25
+     }
+    ],
+    "sunday": [
+     {
+      "start": "05:15",
+      "end": "06:30",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "06:30",
+      "end": "09:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "09:00",
+      "end": "20:45",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "20:45",
+      "end": "23:25",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "23:25",
+      "end": "23:50",
+      "min": 25,
+      "max": 25
+     }
+    ]
+   }
+  },
+  {
+   "id": "278X-I",
+   "route": "278X",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "荃灣（如心廣場）",
+   "destination": "上水",
+   "direction": "荃灣（如心廣場）➡️上水",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:40",
+      "end": "06:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "06:00",
+      "end": "08:05",
+      "min": 12,
+      "max": 13
+     },
+     {
+      "start": "08:05",
+      "end": "08:50",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "08:50",
+      "end": "10:10",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "10:10",
+      "end": "15:40",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "15:40",
+      "end": "19:30",
+      "min": 8,
+      "max": 10
+     },
+     {
+      "start": "19:30",
+      "end": "23:20",
+      "min": 15,
+      "max": 20
+     },
+     {
+      "start": "23:20",
+      "end": "24:35",
+      "min": 25,
+      "max": 25
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:00",
+      "end": "11:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "11:00",
+      "end": "16:00",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "16:00",
+      "end": "19:00",
+      "min": 9,
+      "max": 9
+     },
+     {
+      "start": "19:00",
+      "end": "23:10",
+      "min": 14,
+      "max": 15
+     },
+     {
+      "start": "23:10",
+      "end": "24:35",
+      "min": 20,
+      "max": 25
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:00",
+      "end": "07:20",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "07:20",
+      "end": "22:20",
+      "min": 12,
+      "max": 15
+     },
+     {
+      "start": "22:20",
+      "end": "24:35",
+      "min": 20,
+      "max": 25
+     }
+    ]
+   }
+  },
+  {
+   "id": "W2-O",
+   "route": "W2",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "高鐵（西九龍站）",
+   "destination": "觀塘",
+   "direction": "高鐵（西九龍站）➡️觀塘",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "06:00",
+      "end": "09:00",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "09:00",
+      "end": "17:00",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "17:00",
+      "end": "20:00",
+      "min": 12,
+      "max": 12
+     },
+     {
+      "start": "20:00",
+      "end": "21:30",
+      "min": 15,
+      "max": 15
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:00",
+      "end": "21:30",
+      "min": 12,
+      "max": 15
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:00",
+      "end": "21:30",
+      "min": 12,
+      "max": 15
+     }
+    ]
+   }
+  }
+ ]
+}
