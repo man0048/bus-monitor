@@ -5,7 +5,7 @@ const CTB = "https://rt.data.gov.hk/v2/transport/citybus";
 let CFG = null, RECORDS = {snapshots: []};
 const state = {route: "214", mode: "day", date: todayStr()};
 
-function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function todayStr(){ const d=new Date(); if(d.getHours()<4)d.setDate(d.getDate()-1); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function pad(n){ return String(n).padStart(2,"0"); }
 function hm(date){ return pad(date.getHours())+":"+pad(date.getMinutes()); }
 function minutesOfDay(s){ const [h,m]=s.split(":").map(Number); return h*60+m; }
