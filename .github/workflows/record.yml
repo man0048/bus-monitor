@@ -1,8 +1,8 @@
 name: record-bus-eta
 on:
   schedule:
-    # GitHub Actions 最密每 5 分鐘一次（UTC cron；實際開始時間可能遲幾分鐘）
-    - cron: "*/5 * * * *"
+    # 每小時啟動一次，job 入面每 5 分鐘記錄一次（GitHub 排程 */5 經常延遲/漏跑）
+    - cron: "3 * * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -12,21 +12,25 @@ concurrency:
 jobs:
   record:
     runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 抓取 ETA 並記錄
-        run: python3 scripts/recorder.py
-      - name: Commit 紀錄
+      - name: 每 5 分鐘抓取 ETA 並記錄（約一小時）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/records.json
-          if git diff --cached --quiet; then
-            echo "冇新紀錄"
-          else
-            git commit -m "record bus ETA $(date -u +%FT%TZ)"
-            git push
-          fi
+          for i in $(seq 1 12); do
+            python3 scripts/recorder.py || true
+            git add data/records.json
+            if git diff --cached --quiet; then
+              echo "冇新紀錄"
+            else
+              git commit -m "record bus ETA $(date -u +%FT%TZ)"
+              git pull --rebase origin main || true
+              git push || true
+            fi
+            if [ "$i" -lt 12 ]; then sleep 300; fi
+          done
