@@ -54,14 +54,14 @@ function departuresFor(point, dateStr){
       const later = deps.some(d=>d>item.time);
       if(!present && later && snapDate<item.time) item.laterShownCount++;
     }
-    for(const s of rec.downstream||[]) downstream.push(new Date(s));
+    for(const s of rec.downstream||[]) downstream.push({time:new Date(s),seenAt:snapDate});
   }
   const items=[...seen.values()].sort((a,b)=>a.time-b.time);
   // 黃框消失：最後見到距離開出至少 8 分鐘、之後至少兩次記錄顯示更後班次但冇佢、下游冇出現
   for(const item of items){
     const lastSeen=item.seenAt[item.seenAt.length-1];
     const vanished = lastSeen && (item.time-lastSeen)>=8*60000 && item.laterShownCount>=2;
-    const downstreamSeen = downstream.some(p=>p>=item.time && p<=new Date(item.time.getTime()+12*60000));
+    const downstreamSeen = downstream.some(d=>d.time>=item.time && d.time<=new Date(item.time.getTime()+12*60000) && (d.time-d.seenAt)<=12*60000);
     item.kind = (vanished && !downstreamSeen) ? "vanished" : null;
   }
   // 紅／綠：間隔跳過黃色班次計
@@ -77,8 +77,8 @@ function departuresFor(point, dateStr){
         if(gap<=lo-2){ item.kind="extra"; }
         else if(gap>hi+2){
           // 下游證據：間隔中間有車開過而總站漏錄，唔當收車
-          const missed=downstream.some(p=>p>=new Date(prev.time.getTime()+4*60000)&&p<=new Date(item.time.getTime()-4*60000)
-            && (p-prev.time)/60000<=hi+2 && (item.time-p)/60000<=hi+2);
+          const missed=downstream.some(d=>{const p=d.time; return (p-d.seenAt)<=12*60000 && p>=new Date(prev.time.getTime()+4*60000)&&p<=new Date(item.time.getTime()-4*60000)
+            && (p-prev.time)/60000<=hi+2 && (item.time-p)/60000<=hi+2;});
           item.kind = missed?null:"withdrawn";
         }
         if(item.kind) item.label=gap+"("+bandLabel(lo,hi)+")";
