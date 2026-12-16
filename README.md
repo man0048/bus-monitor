@@ -91,3 +91,5 @@ python3 -m http.server 8000             # 開 http://localhost:8000 睇網頁
   [data.etabus.gov.hk](https://data.etabus.gov.hk)（九巴）同
   [rt.data.gov.hk](https://rt.data.gov.hk)（城巴，如適用）。
   本程式唔包含任何個人資料。
+
+公開網站：https://man0048.github.io/bus-monitor/
