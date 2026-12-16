@@ -115,7 +115,7 @@ function statsFor(route, dateStrs){
 function datesInMonth(y,m){ const out=[]; const n=new Date(y,m,0).getDate(); for(let d=1;d<=n;d++)out.push(y+"-"+pad(m)+"-"+pad(d)); return out; }
 
 /* ---------- 即時班次 ---------- */
-async function fetchJson(url){ const r=await fetch(url); if(!r.ok)throw new Error(r.status); return r.json(); }
+async function fetchJson(url){ const r=await fetch(url+(url.includes('?')?'&':'?')+'v='+Date.now(),{cache:'no-store'}); if(!r.ok)throw new Error(r.status); return r.json(); }
 async function liveDeps(point){
   let stopId;
   if(point.operator==="ctb"){
