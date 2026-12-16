@@ -1760,6 +1760,274 @@
      }
     ]
    }
+  },
+  {
+   "id": "B10-O",
+   "route": "B10",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "葵芳（葵翠邨）",
+   "destination": "皇崗口岸",
+   "direction": "葵芳（葵翠邨）➡️皇崗口岸",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "06:00",
+      "end": "23:30",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "23:30",
+      "end": "24:30",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:00",
+      "end": "23:30",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "23:30",
+      "end": "24:30",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:00",
+      "end": "23:30",
+      "min": 15,
+      "max": 15
+     },
+     {
+      "start": "23:30",
+      "end": "24:30",
+      "min": 20,
+      "max": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "B10-I",
+   "route": "B10",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "皇崗口岸",
+   "destination": "葵芳（葵翠邨）",
+   "direction": "皇崗口岸➡️葵芳（葵翠邨）",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "06:00",
+      "end": "24:30",
+      "min": 15,
+      "max": 15
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:00",
+      "end": "24:30",
+      "min": 15,
+      "max": 15
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:00",
+      "end": "24:30",
+      "min": 15,
+      "max": 15
+     }
+    ]
+   }
+  },
+  {
+   "id": "W3-O",
+   "route": "W3",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "上水",
+   "destination": "高鐵（西九龍站）",
+   "direction": "上水➡️高鐵（西九龍站）",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "05:15",
+      "end": "06:00",
+      "min": 45,
+      "max": 45
+     },
+     {
+      "start": "06:00",
+      "end": "07:00",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "07:00",
+      "end": "17:00",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "saturday": [
+     {
+      "start": "06:45",
+      "end": "07:30",
+      "min": 45,
+      "max": 45
+     },
+     {
+      "start": "07:30",
+      "end": "08:20",
+      "min": 25,
+      "max": 25
+     },
+     {
+      "start": "08:20",
+      "end": "17:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "17:00",
+      "end": "20:00",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "06:45",
+      "end": "07:30",
+      "min": 45,
+      "max": 45
+     },
+     {
+      "start": "07:30",
+      "end": "09:00",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "09:00",
+      "end": "17:00",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "17:00",
+      "end": "20:00",
+      "min": 30,
+      "max": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "W3-I",
+   "route": "W3",
+   "operator": "kmb",
+   "bound": "inbound",
+   "serviceType": "1",
+   "origin": "高鐵（西九龍站）",
+   "destination": "上水",
+   "direction": "高鐵（西九龍站）➡️上水",
+   "downstream": true,
+   "bands": {
+    "weekday": [
+     {
+      "start": "12:30",
+      "end": "23:30",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "saturday": [
+     {
+      "start": "10:30",
+      "end": "22:30",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "22:30",
+      "end": "23:30",
+      "min": 30,
+      "max": 30
+     }
+    ],
+    "sunday": [
+     {
+      "start": "10:30",
+      "end": "22:30",
+      "min": 20,
+      "max": 20
+     },
+     {
+      "start": "22:30",
+      "end": "23:30",
+      "min": 20,
+      "max": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "W4-O",
+   "route": "W4",
+   "operator": "kmb",
+   "bound": "outbound",
+   "serviceType": "1",
+   "origin": "高鐵（西九龍站）",
+   "destination": "西九文化區 ‧ 尖沙咀 ‧ 高鐵站",
+   "direction": "高鐵（西九龍站）➡️西九文化區 ‧ 尖沙咀 ‧ 高鐵站",
+   "downstream": true,
+   "bands": {
+    "weekday": [],
+    "saturday": [
+     {
+      "start": "08:00",
+      "end": "09:30",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "09:30",
+      "end": "20:30",
+      "min": 20,
+      "max": 20
+     }
+    ],
+    "sunday": [
+     {
+      "start": "08:00",
+      "end": "09:30",
+      "min": 30,
+      "max": 30
+     },
+     {
+      "start": "09:30",
+      "end": "20:30",
+      "min": 20,
+      "max": 20
+     }
+    ]
+   }
   }
  ]
 }
