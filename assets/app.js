@@ -137,7 +137,8 @@ async function renderLive(){
   }));
   const byRoute={};
   for(const r of results)(byRoute[r.point.route]=byRoute[r.point.route]||[]).push(r);
-  board.innerHTML=ROUTE_ORDER.filter(r=>byRoute[r]).map(route=>{
+  const order=[...ROUTE_ORDER,...Object.keys(byRoute).filter(r=>!ROUTE_ORDER.includes(r))];
+  board.innerHTML=order.filter(r=>byRoute[r]).map(route=>{
     const rows=byRoute[route].map(({point,deps,error},i)=>{
       const band=bandAt(point,new Date());
       const times=deps.slice(0,3).map((d,j)=>{
@@ -152,12 +153,15 @@ async function renderLive(){
     }).join("");
     return `<div class="card">${rows}</div>`;
   }).join("");
+  board.innerHTML+=await customCardsHtml();
+  document.querySelectorAll(".remove-custom").forEach(b=>b.onclick=()=>removeCustom(b.dataset.route,b.dataset.bound));
   status.textContent="更新於 "+hm(new Date());
 }
 
 /* ---------- 查看紀錄 ---------- */
 function renderChips(){
-  document.getElementById("route-chips").innerHTML=ROUTE_ORDER.map(r=>
+  const routes=[...ROUTE_ORDER,...[...new Set(CFG.points.map(p=>p.route))].filter(r=>!ROUTE_ORDER.includes(r))];
+  document.getElementById("route-chips").innerHTML=routes.map(r=>
     `<button type="button" data-route="${r}" class="${r===state.route?"active":""}">${r}</button>`).join("");
   document.querySelectorAll("#route-chips button").forEach(b=>b.onclick=()=>{state.route=b.dataset.route;renderRecords();});
 }
@@ -248,6 +252,80 @@ function renderTimetable(){
       `</div>`).join("");
 }
 
+
+/* ---------- 訪客自訂路線（只存自己瀏覽器 localStorage，唔影響公開版本） ---------- */
+const CUSTOM_KEY="busMonitorCustomRoutes";
+function loadCustom(){ try{ const v=JSON.parse(localStorage.getItem(CUSTOM_KEY)||"[]"); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function saveCustom(list){ try{ localStorage.setItem(CUSTOM_KEY,JSON.stringify(list)); }catch(e){} }
+let customPending=null; // {route, dirs:[{bound,origin,destination}]}
+async function lookupCustom(){
+  const status=document.getElementById("custom-status"), box=document.getElementById("custom-directions");
+  const route=document.getElementById("custom-route").value.trim().toUpperCase();
+  box.innerHTML=""; customPending=null;
+  if(!/^[A-Z0-9]{1,5}$/.test(route)){ status.textContent="請入正確路線號碼（例如 40X、B10）。"; return; }
+  status.textContent="查緊 "+route+"…";
+  const dirs=[];
+  for(const bound of ["outbound","inbound"]){
+    try{
+      const r=await fetchJson(`${KMB}/route/${route}/${bound}/1`);
+      if(r.data&&r.data.orig_tc&&r.data.dest_tc)
+        dirs.push({bound,origin:r.data.orig_tc,destination:r.data.dest_tc});
+    }catch(e){}
+  }
+  if(!dirs.length){ status.textContent="搵唔到九巴 "+route+"，請核對號碼（自訂只支援九巴路線）。"; return; }
+  customPending={route,dirs};
+  status.textContent=dirs.length===1?"呢條係循環線／單方向，揀好方向再加入。":"揀要加入嘅方向（可揀兩個）：";
+  box.innerHTML=dirs.map((d,i)=>`<label><input type="checkbox" class="custom-dir" value="${i}" checked> ${esc(route)} ${esc(d.origin)}➡️${esc(d.destination)}</label>`).join("")
+    +`<div class="toolbar"><button id="custom-add" type="button">加入自訂路線</button></div>`;
+  document.getElementById("custom-add").onclick=addCustom;
+}
+function addCustom(){
+  const status=document.getElementById("custom-status");
+  if(!customPending)return;
+  const minV=document.getElementById("custom-min").value, maxV=document.getElementById("custom-max").value;
+  let min=minV?parseInt(minV,10):null, max=maxV?parseInt(maxV,10):null;
+  if((min!==null&&(!(min>=1&&min<=180)))||(max!==null&&(!(max>=1&&max<=180)))){ status.textContent="班次分鐘要喺 1–180 之間，或者留空。"; return; }
+  if(min!==null&&max===null)max=min;
+  if(max!==null&&min===null)min=max;
+  if(min!==null&&max<min){ const t=min;min=max;max=t; }
+  const picked=[...document.querySelectorAll(".custom-dir:checked")].map(c=>customPending.dirs[+c.value]);
+  if(!picked.length){ status.textContent="請至少揀一個方向。"; return; }
+  const list=loadCustom(); let added=0;
+  for(const d of picked){
+    if(list.some(x=>x.route===customPending.route&&x.bound===d.bound))continue;
+    list.push({route:customPending.route,bound:d.bound,origin:d.origin,destination:d.destination,min,max});
+    added++;
+  }
+  saveCustom(list);
+  status.textContent=added?("已加入 "+customPending.route+"，只儲喺你自己部機；自訂路線只顯示即時班次，冇背景紀錄。"):"呢個方向已經加咗。";
+  document.getElementById("custom-directions").innerHTML=""; customPending=null;
+  renderLive();
+}
+function removeCustom(route,bound){
+  saveCustom(loadCustom().filter(x=>!(x.route===route&&x.bound===bound)));
+  renderLive();
+}
+async function customCardsHtml(){
+  const list=loadCustom();
+  if(!list.length)return "";
+  const results=await Promise.all(list.map(async c=>{
+    const point={operator:"kmb",route:c.route,bound:c.bound,serviceType:"1"};
+    try{ return {c,deps:await liveDeps(point)}; }catch(e){ return {c,deps:[],error:true}; }
+  }));
+  return results.map(({c,deps,error})=>{
+    const times=deps.slice(0,3).map((d,j)=>{
+      const gap=j?Math.round((d-deps[j-1])/60000):null;
+      const over=c.max&&gap!==null&&gap>c.max+2;
+      return `<span class="${over?"over":""}">${hm(d)}${gap!==null?" ("+gap+")":""}</span>`;
+    }).join("");
+    const meta=c.max?("自訂班次 "+bandLabel(c.min,c.max)+" 分鐘一班 · 只即時，冇背景紀錄")
+                     :"未入班次，唔作超標判斷 · 只即時，冇背景紀錄";
+    return `<div class="card"><div class="dir"><span class="route-badge">${esc(c.route)}</span>${esc(c.origin)}➡️${esc(c.destination)}<span class="custom-tag">自訂</span><button type="button" class="remove-custom" data-route="${esc(c.route)}" data-bound="${esc(c.bound)}">移除</button></div>
+      <div class="meta">${meta}</div>
+      <div class="deps">${error?"攞唔到數據":times||"暫無班次"}</div></div>`;
+  }).join("");
+}
+
 /* ---------- 初始化 ---------- */
 async function loadData(){
   CFG=await fetchJson("config.json");
@@ -261,6 +339,8 @@ document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>{
 document.querySelectorAll("#mode-switch button").forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;syncControls();renderRecords();});
 document.getElementById("record-date").onchange=e=>{state.date=e.target.value||todayStr();renderRecords();};
 document.getElementById("refresh-live").onclick=renderLive;
+document.getElementById("custom-lookup").onclick=lookupCustom;
+document.getElementById("custom-route").addEventListener("keydown",e=>{if(e.key==="Enter")lookupCustom();});
 document.getElementById("reload-records").onclick=async()=>{await loadData();renderRecords();};
 (async()=>{
   await loadData();

@@ -35,3 +35,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
 #tabbar button{flex:1;background:none;border:none;border-radius:0;padding:10px 0;font-size:15px;color:#8fa0b8}
 #tabbar button.active{color:#f5a623;box-shadow:inset 0 -3px 0 #f5a623}
 @media(max-width:560px){.cards{grid-template-columns:repeat(4,1fr)}.summary .value{font-size:17px}.chip{font-size:13px}.dir{font-size:16px}}
+
+input[type=text],input[type=number]{background:#1c2942;color:#e8edf5;border:1px solid #2c3d5f;border-radius:10px;padding:7px 10px;font-size:15px}
+#custom-route{width:150px}#custom-min,#custom-max{width:170px}
+.custom-tag{display:inline-block;background:#2ee6a8;color:#06281c;font-weight:800;border-radius:6px;padding:1px 8px;margin-left:8px;font-size:13px}
+.remove-custom{padding:3px 10px;font-size:13px;margin-left:8px}
+#custom-directions label{display:block;margin:6px 0;font-size:16px}

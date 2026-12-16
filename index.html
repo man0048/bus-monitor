@@ -15,6 +15,18 @@
   <section id="tab-live">
     <div class="toolbar"><button id="refresh-live" type="button">立即更新</button><span id="live-status"></span></div>
     <div id="live-board"></div>
+    <div class="card" id="custom-box">
+      <div class="dir">加入自訂路線</div>
+      <p class="meta">訪客可以自己加九巴路線，只會儲喺你自己部機嘅瀏覽器，唔會影響公開版本同其他人。自訂路線只顯示即時班次，冇背景紀錄（查看紀錄頁唔會有）。</p>
+      <div class="toolbar">
+        <input id="custom-route" type="text" placeholder="路線號碼，例如 40X" autocomplete="off">
+        <input id="custom-min" type="number" min="1" max="180" placeholder="班次下限（分鐘，可選）">
+        <input id="custom-max" type="number" min="1" max="180" placeholder="班次上限（分鐘，可選）">
+        <button id="custom-lookup" type="button">查方向</button>
+      </div>
+      <div id="custom-directions"></div>
+      <p class="meta" id="custom-status"></p>
+    </div>
   </section>
   <section id="tab-records" hidden>
     <div id="route-chips" class="chips"></div>
